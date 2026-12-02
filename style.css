@@ -1,0 +1,773 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #050816;
+    color: white;
+
+    /* Permite desplazamiento vertical */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   PANTALLA DE INICIO
+========================= */
+
+.inicio {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center,
+            #18245a 0%,
+            #080d27 45%,
+            #02030b 100%);
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.inicio.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================
+   SOBRE / PANTALLA INICIAL
+========================= */
+
+.sobre {
+    width: min(90%, 420px);
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgba(10, 15, 40, 0.85);
+
+    border: 1px solid rgba(255, 215, 100, 0.35);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px rgba(255, 200, 70, 0.15),
+        inset 0 0 30px rgba(255, 255, 255, 0.03);
+
+    animation: aparecer 1.5s ease;
+}
+
+.sobre-luz {
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+    animation: respirar 2s infinite ease-in-out;
+}
+
+.sobre h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.sobre p {
+    color: #d8d8e8;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   BOTÓN ABRIR
+========================= */
+
+#abrirBtn {
+    border: none;
+
+    padding: 13px 28px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #f5c95b, #ffdf91);
+
+    color: #17100a;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255, 210, 90, 0.35);
+
+    transition: 0.3s;
+}
+
+#abrirBtn:hover {
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 30px rgba(255, 210, 90, 0.7);
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
+.tarjeta {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /*
+    Importante:
+    permitimos que la tarjeta crezca
+    para que aparezca el scroll.
+    */
+    overflow: visible;
+
+    opacity: 0;
+
+    transition: opacity 1.5s ease;
+
+    background:
+        radial-gradient(circle at 50% 45%,
+            #151e48 0%,
+            #090d25 45%,
+            #02030b 100%);
+
+    padding: 30px 0 20px;
+}
+
+.tarjeta.visible {
+    opacity: 1;
+}
+
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.contenido {
+    position: relative;
+
+    z-index: 5;
+
+    width: min(90%, 500px);
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+.pequeño {
+    color: #f7d77b;
+
+    letter-spacing: 3px;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+}
+
+
+.contenido h1 {
+    font-size: clamp(32px, 8vw, 52px);
+
+    color: #fff4c7;
+
+    text-shadow:
+        0 0 10px rgba(255, 220, 120, 0.35),
+        0 0 25px rgba(255, 200, 80, 0.2);
+
+    margin-bottom: 20px;
+}
+
+
+.mensaje {
+    max-width: 420px;
+
+    margin: auto;
+
+    line-height: 1.7;
+
+    color: #dddff0;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   VELA
+========================= */
+
+.vela-container {
+    position: relative;
+
+    width: 150px;
+    height: 220px;
+
+    margin: 30px auto 10px;
+}
+
+
+/* =========================
+   CUERPO DE LA VELA
+========================= */
+
+.vela {
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 70px;
+    height: 130px;
+
+    border-radius: 8px 8px 12px 12px;
+
+    background:
+        linear-gradient(90deg,
+            #e8d9b5,
+            #fff6d4,
+            #d8c69f);
+
+    box-shadow:
+        inset -8px 0 10px rgba(80, 50, 10, 0.15),
+        0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================
+   PARTE SUPERIOR DE LA VELA
+========================= */
+
+.cera {
+    position: absolute;
+
+    top: -4px;
+    left: 0;
+
+    width: 100%;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #fff2c9;
+}
+
+
+/* =========================
+   BASE DE LA VELA
+========================= */
+
+.base-vela {
+    position: absolute;
+
+    bottom: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #b89552;
+
+    box-shadow:
+        0 5px 15px rgba(255, 190, 70, 0.15);
+}
+
+
+/* =========================
+   MECHA
+========================= */
+
+.mecha {
+    position: absolute;
+
+    z-index: 4;
+
+    top: 24px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 20px;
+    height: 28px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+/* Pequeño hilo visible */
+
+.mecha::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 2px;
+
+    transform: translateX(-50%);
+
+    width: 3px;
+    height: 18px;
+
+    background: #272019;
+
+    border-radius: 3px;
+}
+
+
+/* =========================
+   LLAMA
+========================= */
+
+.llama {
+    position: absolute;
+
+    z-index: 3;
+
+    top: -25px;
+    left: 50%;
+
+    width: 28px;
+    height: 40px;
+
+    transform:
+        translateX(-50%) scale(0);
+
+    opacity: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 50% 65%,
+            #fff8bd 0%,
+            #ffd34f 40%,
+            #ff8c24 70%,
+            transparent 72%);
+
+    filter: drop-shadow(0 0 12px #ffb52e);
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+.llama.encendida {
+    transform:
+        translateX(-50%) scale(1);
+
+    opacity: 1;
+
+    animation: llama 0.8s infinite alternate ease-in-out;
+}
+
+
+/* =========================
+   INSTRUCCIÓN
+========================= */
+
+.instruccion {
+    margin-top: 15px;
+
+    color: #e7d8a7;
+
+    font-size: 14px;
+
+    transition: opacity 0.5s;
+}
+
+
+/* =========================
+   MENSAJE FINAL
+========================= */
+
+.mensaje-final {
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    margin: 20px auto 0;
+
+    max-width: 430px;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+.mensaje-final.mostrar {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.mensaje-final h2 {
+    color: #ffd976;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 15px rgba(255, 210, 90, 0.5);
+}
+
+.mensaje-final p {
+    line-height: 1.6;
+
+    color: #eee;
+
+    margin-bottom: 15px;
+}
+
+.mensaje-final strong {
+    color: #ffd976;
+
+    font-size: 17px;
+}
+
+
+/* =========================
+   LUCES
+========================= */
+
+.luz {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ffe79a;
+
+    box-shadow:
+        0 0 8px #ffe79a,
+        0 0 20px #ffd45a;
+
+    opacity: 0;
+
+    transition: opacity 1s;
+}
+
+.tarjeta.encendida .luz {
+    opacity: 1;
+
+    animation: parpadear 1.5s infinite alternate;
+}
+
+
+.luz1 {
+    top: 15%;
+    left: 15%;
+}
+
+.luz2 {
+    top: 25%;
+    right: 20%;
+    animation-delay: 0.3s;
+}
+
+.luz3 {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 0.7s;
+}
+
+.luz4 {
+    bottom: 30%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.luz5 {
+    top: 12%;
+    right: 45%;
+    animation-delay: 1.3s;
+}
+
+
+/* =========================
+   FUEGOS ARTIFICIALES
+========================= */
+
+.fuegos {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.tarjeta.encendida .fuegos {
+    opacity: 1;
+}
+
+
+.fuego {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 8px #fff,
+        0 0 20px #ffd85c,
+        0 0 40px #ffae32;
+
+    opacity: 0;
+}
+
+
+.fuego1 {
+    top: 30%;
+    left: 20%;
+
+    animation: explosion 2.5s infinite;
+}
+
+.fuego2 {
+    top: 20%;
+    right: 20%;
+
+    animation: explosion 2.5s 0.8s infinite;
+}
+
+.fuego3 {
+    top: 40%;
+    right: 35%;
+
+    animation: explosion 3s 1.4s infinite;
+}
+
+.fuego4 {
+    top: 25%;
+    left: 45%;
+
+    animation: explosion 3s 2s infinite;
+}
+
+
+/* =========================
+   FOOTER / COPYRIGHT
+========================= */
+
+footer {
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 15px 20px 25px;
+
+    color: #aaa9b8;
+
+    font-size: 12px;
+
+    background: transparent;
+}
+
+footer p {
+    margin: 0;
+
+    opacity: 0.8;
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes respirar {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+
+@keyframes llama {
+    from {
+        transform:
+            translateX(-50%) scale(0.95) rotate(-3deg);
+    }
+
+    to {
+        transform:
+            translateX(-50%) scale(1.08) rotate(3deg);
+    }
+}
+
+
+@keyframes parpadear {
+    from {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+@keyframes explosion {
+
+    0% {
+        opacity: 0;
+        transform: scale(0);
+
+        box-shadow:
+            0 0 0 transparent;
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    60% {
+        opacity: 1;
+
+        box-shadow:
+            0 -80px 0 #ffd85c,
+            55px -55px 0 #ffb347,
+            80px 0 0 #ffe79a,
+            55px 55px 0 #ffd85c,
+            0 80px 0 #ffb347,
+            -55px 55px 0 #ffe79a,
+            -80px 0 0 #ffd85c,
+            -55px -55px 0 #ffb347;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform: scale(0.3);
+
+        box-shadow:
+            0 -120px 0 transparent,
+            85px -85px 0 transparent,
+            120px 0 0 transparent,
+            85px 85px 0 transparent,
+            0 120px 0 transparent,
+            -85px 85px 0 transparent,
+            -120px 0 0 transparent,
+            -85px -85px 0 transparent;
+    }
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .contenido h1 {
+        font-size: 34px;
+    }
+
+    .mensaje {
+        font-size: 15px;
+    }
+
+    .vela-container {
+        margin-top: 25px;
+    }
+
+    footer {
+        font-size: 11px;
+        padding-bottom: 20px;
+    }
+}
+
+/* =========================
+   para volver a inicio
+========================= */
+.volver-inicio {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: #ffd976;
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.volver-inicio:hover {
+    color: #fff4c7;
+    text-shadow: 0 0 10px rgba(255, 215, 100, 0.8);
+
+    transform: translateY(-2px);
+}
